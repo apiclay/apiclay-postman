@@ -180,6 +180,119 @@ test("Collection covers ALL 18 MCP tools, /v1/ REST endpoints, accurate OAuth/Ba
     false,
     "Websets /rows must not send unsupported status query param"
   );
+  const websetRowsSample = JSON.parse(websetRowsReq.response[0].body);
+  assert.equal(websetRowsSample.rows[0].status, "ok");
+
+  // Websets list & detail saved examples match live status="done" & counts={total,done,ok,failed,skipped}
+  const websetDetailReq = requests.find(
+    (r) => r.request.method === "GET" && r.request.url.raw === "{{base_url}}/v1/websets/{{webset_id}}"
+  );
+  const websetDetailSample = JSON.parse(websetDetailReq.response[0].body);
+  assert.equal(websetDetailSample.webset.status, "done");
+  assert.equal(websetDetailSample.webset.counts.ok, 2);
+  assert.equal(websetDetailSample.webset.counts.skipped, 0);
+  assert.equal(websetDetailSample.webset.counts.succeeded, undefined);
+
+  // Webset pause/resume/cancel saved examples wrap response in { webset: {...} }
+  for (const act of ["pause", "resume", "cancel"]) {
+    const ctrlReq = requests.find(
+      (r) => r.request.method === "POST" && r.request.url.raw === `{{base_url}}/v1/websets/{{webset_id}}/${act}`
+    );
+    const ctrlSample = JSON.parse(ctrlReq.response[0].body);
+    assert.ok(ctrlSample.webset && ctrlSample.webset.webset_id, `Webset ${act} example must wrap under webset`);
+  }
+
+  // Create Automation uses required `name` field (not `title`) and wraps saved response in { automation_id, automation }
+  const createAutoReq = requests.find(
+    (r) => r.request.method === "POST" && r.request.url.raw === "{{base_url}}/v1/automations"
+  );
+  const createAutoBody = JSON.parse(createAutoReq.request.body.raw);
+  assert.equal(createAutoBody.name, "Daily Task Submit");
+  assert.equal(createAutoBody.title, undefined);
+  const createAutoSample = JSON.parse(createAutoReq.response[0].body);
+  assert.ok(createAutoSample.automation && createAutoSample.automation.name === "Daily Task Submit");
+
+  // Monitor run wraps in { run, monitor }; Monitor delete returns { deleted: true } only
+  const runMonReq = requests.find(
+    (r) => r.request.method === "POST" && r.request.url.raw === "{{base_url}}/v1/monitors/{{monitor_id}}/run"
+  );
+  const runMonSample = JSON.parse(runMonReq.response[0].body);
+  assert.ok(runMonSample.run && runMonSample.monitor);
+
+  const delMonReq = requests.find(
+    (r) => r.request.method === "DELETE" && r.request.url.raw === "{{base_url}}/v1/monitors/{{monitor_id}}"
+  );
+  assert.deepEqual(JSON.parse(delMonReq.response[0].body), { deleted: true });
+
+  // POST /v1/apis saved response matches live { message, company_id, username, warnings }
+  const createApiReq = requests.find(
+    (r) => r.request.method === "POST" && r.request.url.raw === "{{base_url}}/v1/apis"
+  );
+  const createApiSample = JSON.parse(createApiReq.response[0].body);
+  assert.ok(createApiSample.company_id && Array.isArray(createApiSample.warnings));
+  assert.equal(createApiSample.status, undefined);
+
+  // Async run example includes done: true and status: "succeeded"
+  const asyncRunReq = requests.find(
+    (r) => r.request.method === "GET" && r.request.url.raw === "{{base_url}}/v1/api/apiclay/runs/{{run_id}}"
+  );
+  const asyncRunSample = JSON.parse(asyncRunReq.response[0].body);
+  assert.equal(asyncRunSample.done, true);
+  assert.equal(asyncRunSample.status, "succeeded");
+
+  // Account status includes optional disabled days & start_date query params
+  const acctReq = requests.find(
+    (r) => r.request.method === "GET" && r.request.url.raw.startsWith("{{base_url}}/v1/account/status")
+  );
+  const acctQueryKeys = (acctReq.request.url.query || []).map((q) => q.key);
+  assert.ok(acctQueryKeys.includes("days"));
+  assert.ok(acctQueryKeys.includes("start_date"));
+
+  // Secret webhook_secret and client_app_pass are NOT in collection-level plain variables (live in environment as type: secret)
+  assert.equal(
+    (COLLECTION.variable || []).some((v) => v.key === "webhook_secret"),
+    false,
+    "webhook_secret must live in environment JSON as type=secret, not collection variables"
+  );
+  assert.equal(
+    (COLLECTION.variable || []).some((v) => v.key === "client_app_pass"),
+    false,
+    "client_app_pass must live in environment JSON as type=secret, not collection variables"
+  );
+  assert.equal(
+    COLLECTION_RAW.includes("pm.collectionVariables.set('client_app_pass'"),
+    false,
+    "Test scripts must store client_app_pass in pm.environment, never pm.collectionVariables"
+  );
+  assert.ok(
+    COLLECTION_RAW.includes("pm.environment.set('client_app_pass'"),
+    "Client App device/swap test scripts must store client_app_pass via pm.environment.set"
+  );
+
+  // Resume Webset includes optional max_cost_credits example body
+  const resumeWebsetReq = requests.find(
+    (r) => r.request.method === "POST" && r.request.url.raw === "{{base_url}}/v1/websets/{{webset_id}}/resume"
+  );
+  assert.ok(resumeWebsetReq, "Missing POST /v1/websets/{{webset_id}}/resume");
+  const resumeWebsetBody = JSON.parse(resumeWebsetReq.request.body.raw);
+  assert.equal(typeof resumeWebsetBody.max_cost_credits, "number");
+
+  // Call API HTML/Live-DOM & Extract Single URL include disabled example control headers
+  const expectedDisabledHeaders = ["X-ApiClay-Eval", "X-ApiClay-Intercept-Url", "X-ApiClay-Browser", "X-ApiClay-Extract"];
+  const callHtmlReq = requests.find(
+    (r) => r.request.method === "GET" && (r.request.header || []).some((h) => h.key === "X-ApiClay-Html") && r.request.url.raw.includes("/v1/api/{{vendor}}/")
+  );
+  assert.ok(callHtmlReq, "Missing Call API HTML/Live-DOM request");
+  for (const hName of expectedDisabledHeaders) {
+    assert.ok(
+      (callHtmlReq.request.header || []).some((h) => h.key === hName && h.disabled === true),
+      `Call API HTML request missing disabled example header ${hName}`
+    );
+    assert.ok(
+      (extractGet.request.header || []).some((h) => h.key === hName && h.disabled === true),
+      `Extract Single URL request missing disabled example header ${hName}`
+    );
+  }
 
   // Verify ALL /v1/ REST endpoints + gateway + async runs + Client Apps endpoints exist
   const requiredEndpoints = [
@@ -188,6 +301,8 @@ test("Collection covers ALL 18 MCP tools, /v1/ REST endpoints, accurate OAuth/Ba
     "GET {{base_url}}/v1/api/{{vendor}}/{{route_path}}?q={{sample_query}}",
     "POST {{base_url}}/v1/api/{{vendor}}/{{route_path}}",
     "GET {{base_url}}/v1/api/apiclay/runs/{{run_id}}",
+    "DELETE {{base_url}}/v1/api/apiclay/runs/{{run_id}}",
+    "POST {{base_url}}/v1/api/apiclay/runs/{{run_id}}/approve",
     "POST {{base_url}}/v1/client-apps/nonce",
     "POST {{base_url}}/v1/client-apps/device",
     "POST {{base_url}}/v1/client-apps/swap",

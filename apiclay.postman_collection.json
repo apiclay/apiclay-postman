@@ -62,11 +62,6 @@
       "type": "string"
     },
     {
-      "key": "client_app_pass",
-      "value": "",
-      "type": "string"
-    },
-    {
       "key": "client_app_device_id",
       "value": "",
       "type": "string"
@@ -89,11 +84,6 @@
     {
       "key": "webhook_url",
       "value": "https://hooks.example.com/apiclay-monitor",
-      "type": "string"
-    },
-    {
-      "key": "webhook_secret",
-      "value": "REPLACE_WITH_WEBHOOK_SECRET",
       "type": "string"
     }
   ],
@@ -1780,7 +1770,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 14,\n  \"result\": {\n    \"structuredContent\": {\n      \"status\": 200,\n      \"body_encoding\": \"json\",\n      \"body\": {\n        \"deleted\": true,\n        \"monitor_id\": \"mon01example\"\n      }\n    },\n    \"isError\": false\n  }\n}"
+              "body": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 14,\n  \"result\": {\n    \"structuredContent\": {\n      \"status\": 200,\n      \"body_encoding\": \"json\",\n      \"body\": {\n        \"deleted\": true\n      }\n    },\n    \"isError\": false\n  }\n}"
             }
           ]
         },
@@ -1973,7 +1963,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 16,\n  \"result\": {\n    \"structuredContent\": {\n      \"status\": 200,\n      \"body_encoding\": \"json\",\n      \"body\": {\n        \"webset\": {\n          \"webset_id\": \"ws01example\",\n          \"status\": \"completed\",\n          \"counts\": {\n            \"total\": 2,\n            \"done\": 2,\n            \"succeeded\": 2,\n            \"failed\": 0\n          },\n          \"spent_credits\": 0.004,\n          \"exports_ready\": true\n        }\n      }\n    },\n    \"isError\": false\n  }\n}"
+              "body": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 16,\n  \"result\": {\n    \"structuredContent\": {\n      \"status\": 200,\n      \"body_encoding\": \"json\",\n      \"body\": {\n        \"webset\": {\n          \"webset_id\": \"ws01example\",\n          \"status\": \"done\",\n          \"counts\": {\n            \"total\": 2,\n            \"done\": 2,\n            \"ok\": 2,\n            \"failed\": 0,\n            \"skipped\": 0\n          },\n          \"spent_credits\": 0.004,\n          \"exports_ready\": true\n        }\n      }\n    },\n    \"isError\": false\n  }\n}"
             }
           ]
         },
@@ -2069,7 +2059,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 17,\n  \"result\": {\n    \"structuredContent\": {\n      \"status\": 200,\n      \"body_encoding\": \"json\",\n      \"body\": {\n        \"rows\": [\n          {\n            \"index\": 0,\n            \"input\": {\n              \"url\": \"https://example.com\"\n            },\n            \"status\": \"succeeded\",\n            \"http_status\": 200,\n            \"result\": \"# Example Domain\",\n            \"truncated\": false\n          }\n        ],\n        \"total\": 1\n      }\n    },\n    \"isError\": false\n  }\n}"
+              "body": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 17,\n  \"result\": {\n    \"structuredContent\": {\n      \"status\": 200,\n      \"body_encoding\": \"json\",\n      \"body\": {\n        \"rows\": [\n          {\n            \"index\": 0,\n            \"input\": {\n              \"url\": \"https://example.com\"\n            },\n            \"status\": \"ok\",\n            \"http_status\": 200,\n            \"result\": \"# Example Domain\",\n            \"truncated\": false\n          }\n        ],\n        \"total\": 1\n      }\n    },\n    \"isError\": false\n  }\n}"
             }
           ]
         },
@@ -2355,7 +2345,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 20,\n  \"result\": {\n    \"structuredContent\": {\n      \"status\": 201,\n      \"body_encoding\": \"json\",\n      \"body\": {\n        \"username\": \"demo-items-api\",\n        \"status\": \"private\",\n        \"is_active\": true\n      }\n    },\n    \"isError\": false\n  }\n}"
+              "body": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 20,\n  \"result\": {\n    \"structuredContent\": {\n      \"status\": 201,\n      \"body_encoding\": \"json\",\n      \"body\": {\n        \"message\": \"Company created successfully\",\n        \"company_id\": \"676f1234567890abcdef1234\",\n        \"username\": \"demo-items-api\",\n        \"warnings\": []\n      }\n    },\n    \"isError\": false\n  }\n}"
             }
           ]
         }
@@ -2610,6 +2600,31 @@
                 "key": "X-ApiClay-Html-Selector",
                 "value": "main",
                 "disabled": true
+              },
+              {
+                "key": "X-ApiClay-Wait-Until",
+                "value": "networkidle2",
+                "disabled": true
+              },
+              {
+                "key": "X-ApiClay-Eval",
+                "value": "document.title",
+                "disabled": true
+              },
+              {
+                "key": "X-ApiClay-Intercept-Url",
+                "value": "/api/data",
+                "disabled": true
+              },
+              {
+                "key": "X-ApiClay-Browser",
+                "value": "auto",
+                "disabled": true
+              },
+              {
+                "key": "X-ApiClay-Extract",
+                "value": "{\"title\":\"h1\"}",
+                "disabled": true
               }
             ],
             "url": {
@@ -2760,7 +2775,195 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"run_id\": \"run_example01\",\n  \"status\": \"completed\",\n  \"http_status\": 200,\n  \"result\": {\n    \"ok\": true\n  }\n}"
+              "body": "{\n  \"run_id\": \"run_example01\",\n  \"status\": \"succeeded\",\n  \"done\": true,\n  \"run\": {\n    \"run_id\": \"run_example01\",\n    \"status\": \"succeeded\",\n    \"http_status\": 200,\n    \"result\": {\n      \"ok\": true\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Cancel Async Background Run (DELETE /v1/api/apiclay/runs/{{run_id}})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 2xx', function () {",
+                  "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "});",
+                  "pm.test('Returns cancelled status', function () {",
+                  "  var json = pm.response.json();",
+                  "  pm.expect(json).to.have.property('status');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/api/apiclay/runs/{{run_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "api",
+                "apiclay",
+                "runs",
+                "{{run_id}}"
+              ]
+            },
+            "description": "Cancels a queued, running, or awaiting_approval async background run started with `X-ApiClay-Async: true`."
+          },
+          "response": [
+            {
+              "name": "200 OK - Run Cancelled",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/api/apiclay/runs/{{run_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "api",
+                    "apiclay",
+                    "runs",
+                    "{{run_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"run_id\": \"run_example01\",\n  \"status\": \"cancelled\",\n  \"done\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Approve Async Background Run Stage 2 (POST /v1/api/apiclay/runs/{{run_id}}/approve)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 2xx', function () {",
+                  "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "});",
+                  "pm.test('Returns run status', function () {",
+                  "  var json = pm.response.json();",
+                  "  pm.expect(json).to.have.property('status');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"otp\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/api/apiclay/runs/{{run_id}}/approve",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "api",
+                "apiclay",
+                "runs",
+                "{{run_id}}",
+                "approve"
+              ]
+            },
+            "description": "Submits Stage 2 approval inputs (such as an OTP or confirmation variable) for an async run currently in `awaiting_approval` status."
+          },
+          "response": [
+            {
+              "name": "200 OK - Stage 2 Approved",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"otp\": \"123456\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/v1/api/apiclay/runs/{{run_id}}/approve",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "api",
+                    "apiclay",
+                    "runs",
+                    "{{run_id}}",
+                    "approve"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"run_id\": \"run_example01\",\n  \"status\": \"succeeded\",\n  \"done\": true\n}"
             }
           ]
         }
@@ -2806,6 +3009,31 @@
               {
                 "key": "X-ApiClay-Html-Selector",
                 "value": "main",
+                "disabled": true
+              },
+              {
+                "key": "X-ApiClay-Wait-Until",
+                "value": "networkidle2",
+                "disabled": true
+              },
+              {
+                "key": "X-ApiClay-Eval",
+                "value": "document.title",
+                "disabled": true
+              },
+              {
+                "key": "X-ApiClay-Intercept-Url",
+                "value": "/api/data",
+                "disabled": true
+              },
+              {
+                "key": "X-ApiClay-Browser",
+                "value": "auto",
+                "disabled": true
+              },
+              {
+                "key": "X-ApiClay-Extract",
+                "value": "{\"title\":\"h1\"}",
                 "disabled": true
               }
             ],
@@ -3127,7 +3355,7 @@
                   "  var json = pm.response.json();",
                   "  pm.expect(json.pass).to.be.a('string').and.not.be.empty;",
                   "  pm.expect(json.device_id).to.be.a('string').and.not.be.empty;",
-                  "  pm.collectionVariables.set('client_app_pass', json.pass);",
+                  "  pm.environment.set('client_app_pass', json.pass);",
                   "  pm.collectionVariables.set('client_app_device_id', json.device_id);",
                   "});"
                 ]
@@ -3349,7 +3577,7 @@
                   "pm.test('Refreshes pass while keeping the same device_id', function () {",
                   "  var json = pm.response.json();",
                   "  pm.expect(json.pass).to.be.a('string').and.not.be.empty;",
-                  "  pm.collectionVariables.set('client_app_pass', json.pass);",
+                  "  pm.environment.set('client_app_pass', json.pass);",
                   "});"
                 ]
               }
@@ -3675,10 +3903,22 @@
                 {
                   "key": "include_analytics",
                   "value": "1"
+                },
+                {
+                  "key": "days",
+                  "value": "7",
+                  "description": "Window size in days (1 to 7, default 7).",
+                  "disabled": true
+                },
+                {
+                  "key": "start_date",
+                  "value": "",
+                  "description": "Optional start date in YYYY-MM-DD format.",
+                  "disabled": true
                 }
               ]
             },
-            "description": "Returns your live ApiClay credit balance, 30-day net spend and call totals, daily breakdown, and per-vendor usage (free)."
+            "description": "Returns your live ApiClay credit balance, 30-day net spend and call totals, daily breakdown, and per-vendor usage (optional days 1-7 and start_date YYYY-MM-DD; free)."
           },
           "response": [
             {
@@ -4235,7 +4475,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"ok\": true,\n  \"changed\": false,\n  \"status_code\": 200\n}"
+              "body": "{\n  \"run\": {\n    \"ok\": true,\n    \"changed\": false,\n    \"status_code\": 200\n  },\n  \"monitor\": {\n    \"monitor_id\": \"mon01example\",\n    \"name\": \"Catalog Watch\",\n    \"active\": true\n  }\n}"
             }
           ]
         },
@@ -4384,7 +4624,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"deleted\": true,\n  \"monitor_id\": \"mon01example\"\n}"
+              "body": "{\n  \"deleted\": true\n}"
             }
           ]
         }
@@ -4463,7 +4703,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"websets\": [\n    {\n      \"webset_id\": \"ws01example\",\n      \"name\": \"Sample Extract Webset\",\n      \"kind\": \"extract\",\n      \"status\": \"completed\",\n      \"counts\": {\n        \"total\": 2,\n        \"done\": 2,\n        \"succeeded\": 2,\n        \"failed\": 0\n      },\n      \"spent_credits\": 0.004,\n      \"exports_ready\": true\n    }\n  ]\n}"
+              "body": "{\n  \"websets\": [\n    {\n      \"webset_id\": \"ws01example\",\n      \"name\": \"Sample Extract Webset\",\n      \"kind\": \"extract\",\n      \"status\": \"done\",\n      \"counts\": {\n        \"total\": 2,\n        \"done\": 2,\n        \"ok\": 2,\n        \"failed\": 0,\n        \"skipped\": 0\n      },\n      \"spent_credits\": 0.004,\n      \"exports_ready\": true\n    }\n  ]\n}"
             }
           ]
         },
@@ -4633,7 +4873,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"webset\": {\n    \"webset_id\": \"ws01example\",\n    \"status\": \"completed\",\n    \"counts\": {\n      \"total\": 2,\n      \"done\": 2,\n      \"succeeded\": 2,\n      \"failed\": 0\n    },\n    \"spent_credits\": 0.004,\n    \"exports_ready\": true\n  }\n}"
+              "body": "{\n  \"webset\": {\n    \"webset_id\": \"ws01example\",\n    \"status\": \"done\",\n    \"counts\": {\n      \"total\": 2,\n      \"done\": 2,\n      \"ok\": 2,\n      \"failed\": 0,\n      \"skipped\": 0\n    },\n    \"spent_credits\": 0.004,\n    \"exports_ready\": true\n  }\n}"
             }
           ]
         },
@@ -4730,7 +4970,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"rows\": [\n    {\n      \"index\": 0,\n      \"input\": {\n        \"url\": \"https://example.com\"\n      },\n      \"status\": \"succeeded\",\n      \"http_status\": 200,\n      \"result\": \"# Example Domain\",\n      \"truncated\": false,\n      \"attempts\": 1\n    }\n  ],\n  \"next_offset\": null,\n  \"truncated\": false,\n  \"total\": 1\n}"
+              "body": "{\n  \"rows\": [\n    {\n      \"index\": 0,\n      \"input\": {\n        \"url\": \"https://example.com\"\n      },\n      \"status\": \"ok\",\n      \"http_status\": 200,\n      \"result\": \"# Example Domain\",\n      \"truncated\": false,\n      \"attempts\": 1\n    }\n  ],\n  \"next_offset\": null,\n  \"truncated\": false,\n  \"total\": 1\n}"
             }
           ]
         },
@@ -4973,7 +5213,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"webset_id\": \"ws01example\",\n  \"status\": \"paused\"\n}"
+              "body": "{\n  \"webset\": {\n    \"webset_id\": \"ws01example\",\n    \"status\": \"paused\"\n  }\n}"
             }
           ]
         },
@@ -5006,7 +5246,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{}",
+              "raw": "{\n  \"max_cost_credits\": 5.0\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5068,7 +5308,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"webset_id\": \"ws01example\",\n  \"status\": \"queued\"\n}"
+              "body": "{\n  \"webset\": {\n    \"webset_id\": \"ws01example\",\n    \"status\": \"queued\"\n  }\n}"
             }
           ]
         },
@@ -5163,7 +5403,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"webset_id\": \"ws01example\",\n  \"status\": \"cancelled\"\n}"
+              "body": "{\n  \"webset\": {\n    \"webset_id\": \"ws01example\",\n    \"status\": \"cancelled\"\n  }\n}"
             }
           ]
         },
@@ -5426,7 +5666,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"username\": \"demo-items-api\",\n  \"status\": \"private\",\n  \"is_active\": true\n}"
+              "body": "{\n  \"message\": \"Company created successfully\",\n  \"company_id\": \"676f1234567890abcdef1234\",\n  \"username\": \"demo-items-api\",\n  \"warnings\": []\n}"
             }
           ]
         },
@@ -5532,7 +5772,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Daily Task Submit\",\n  \"method\": \"POST\",\n  \"upstream_url\": \"https://portal.example.org/tasks/new\",\n  \"output_mode\": \"screenshot_full\",\n  \"browser_actions\": [\n    {\n      \"type\": \"fill\",\n      \"selector\": \"#task-title\",\n      \"value\": \"{{task_title}}\"\n    },\n    {\n      \"type\": \"click\",\n      \"selector\": \"button[type='submit']\"\n    }\n  ],\n  \"require_approval\": false\n}",
+              "raw": "{\n  \"name\": \"Daily Task Submit\",\n  \"method\": \"POST\",\n  \"upstream_url\": \"https://portal.example.org/tasks/new\",\n  \"output_mode\": \"screenshot_full\",\n  \"browser_actions\": [\n    {\n      \"type\": \"fill\",\n      \"selector\": \"#task-title\",\n      \"value\": \"{{task_title}}\"\n    },\n    {\n      \"type\": \"click\",\n      \"selector\": \"button[type='submit']\"\n    }\n  ],\n  \"require_approval\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5568,7 +5808,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\"title\":\"Daily Task Submit\",\"method\":\"POST\",\"upstream_url\":\"https://portal.example.org/tasks/new\",\"output_mode\":\"screenshot_full\",\"browser_actions\":[{\"type\":\"fill\",\"selector\":\"#task-title\",\"value\":\"{{task_title}}\"},{\"type\":\"click\",\"selector\":\"button[type='submit']\"}],\"require_approval\":false}"
+                  "raw": "{\"name\":\"Daily Task Submit\",\"method\":\"POST\",\"upstream_url\":\"https://portal.example.org/tasks/new\",\"output_mode\":\"screenshot_full\",\"browser_actions\":[{\"type\":\"fill\",\"selector\":\"#task-title\",\"value\":\"{{task_title}}\"},{\"type\":\"click\",\"selector\":\"button[type='submit']\"}],\"require_approval\":false}"
                 },
                 "url": {
                   "raw": "{{base_url}}/v1/automations",
@@ -5590,7 +5830,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"automation_id\": \"auto_01example\",\n  \"title\": \"Daily Task Submit\"\n}"
+              "body": "{\n  \"automation_id\": \"auto_01example\",\n  \"automation\": {\n    \"automation_id\": \"auto_01example\",\n    \"name\": \"Daily Task Submit\"\n  }\n}"
             }
           ]
         },
@@ -5677,7 +5917,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"runs\": [\n    {\n      \"run_id\": \"run_example01\",\n      \"status\": \"completed\",\n      \"created_at\": 1799999900\n    }\n  ]\n}"
+              "body": "{\n  \"runs\": [\n    {\n      \"run_id\": \"run_example01\",\n      \"status\": \"succeeded\",\n      \"created_at\": 1799999900\n    }\n  ]\n}"
             }
           ]
         }

@@ -13,7 +13,7 @@ When you execute requests inside Postman or Newman against `https://api.apiclay.
 ## Upstream API, Webset, Monitor, and MCP Forwarding
 
 - **Gateway and MCP Route Calls:** Calling `/v1/api/<vendor>/<path>`, `apiclay_call_api`, or `apiclay_client_app_call` forwards your request parameters to the chosen upstream API provider through ApiClay's gateway. ApiClay strips your `Authorization` header and never forwards your buyer API key upstream.
-- **Webpage Extraction (`/v1/api/apiclay/extract`) and Websets (`/v1/websets`):** Target URLs and row payloads are fetched and processed via ApiClay using your configured `X-Proxy-Config` or `proxy` object.
+- **Webpage Extraction (`/v1/api/apiclay/extract`) and Websets (`/v1/websets`):** Target URLs and row payloads are fetched and processed via ApiClay using your configured `X-Proxy-Config` or `proxy` object. If you supply your own proxy credentials, ApiClay uses them only for that request (never saving them to your ApiClay proxy list), and they may remain encrypted inside a background Webset job record until that Webset is deleted.
 - **Catalog, Account, Pricing, Monitors, Import, APIs, Automations, and Discovery:** Requests to `/llms.txt`, `/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`, `/v1/catalog/*`, `/v1/account/status`, `/v1/pricing/catalog`, `/v1/monitors/*`, `/v1/import`, `/v1/apis`, `/v1/automations/*`, and read-only MCP tools communicate with ApiClay (with monitor webhooks delivered only to the `https://` URL you configure).
 
 ## Credential Hygiene and OAuth 2.1 Note
