@@ -340,13 +340,18 @@ test("Collection covers ALL 18 MCP tools, /v1/ REST endpoints, accurate OAuth/Ba
 
 test("Environment schema is valid and contains zero real secrets", () => {
   assert.equal(ENVIRONMENT._postman_variable_scope, "environment");
-  assert.ok(Array.isArray(ENVIRONMENT.values) && ENVIRONMENT.values.length >= 16);
+  assert.ok(Array.isArray(ENVIRONMENT.values) && ENVIRONMENT.values.length >= 14);
 
   const byKey = Object.fromEntries(ENVIRONMENT.values.map((v) => [v.key, v]));
   assert.equal(byKey.base_url.value, "https://api.apiclay.com");
   assert.equal(byKey.apiclay_api_key.type, "secret");
   assert.equal(byKey.apiclay_api_key.value, "apiclay_YOUR_API_KEY");
-  assert.equal(byKey.client_app_id.value, "app_YOUR_WEB_APP_ID");
+  // An environment value hides the collection variable that the "create" requests fill in.
+  const defaults = Object.fromEntries(COLLECTION.variable.map((v) => [v.key, v.value]));
+  for (const key of ["client_app_id", "monitor_id", "webset_id"]) {
+    assert.equal(byKey[key], undefined, `${key} must stay out of the environment`);
+    assert.ok(defaults[key], `${key} needs a default in the collection`);
+  }
   assert.equal(byKey.client_app_pass.type, "secret");
   assert.equal(byKey.client_app_pass.value, "");
   assert.equal(byKey.webhook_secret.type, "secret");

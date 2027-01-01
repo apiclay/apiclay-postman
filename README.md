@@ -6,7 +6,7 @@ Import the official Postman Collection v2.1 and Environment to test ApiClay's un
 
 Developers evaluating ApiClay often want working HTTP requests with real headers, JSON-RPC payloads, response examples, and automated assertions before writing integration code. This package includes a ready-to-import Postman v2.1 collection ([`apiclay.postman_collection.json`](apiclay.postman_collection.json)) and a placeholder-only environment ([`apiclay.postman_environment.json`](apiclay.postman_environment.json)).
 
-- **One API key across 1,500+ APIs:** Authenticate once with `Authorization: Bearer {{apiclay_api_key}}` at the collection level.
+- **One API key across every API:** Authenticate once with `Authorization: Bearer {{apiclay_api_key}}` at the collection level.
 - **Zero-cost verification and discovery:** Verify your key with MCP `ping`, search APIs via `GET /v1/catalog/search` or `apiclay_search_apis`, check live balance via `GET /v1/account/status`, and inspect proxy rates via `GET /v1/pricing/catalog` at 0 credit cost.
 - **All 18 hosted MCP tools:** Dedicated JSON-RPC 2.0 requests with `MCP-Protocol-Version: 2025-06-18` for Search, Describe, Call, all 5 Client App tools, 4 Monitor tools, 3 Webset tools, URL Extraction, Spec Import, and API Listing Create.
 - **Full ApiClay `/v1/` REST coverage:** Ready-to-run folders for Catalog, Account Status, Pricing Catalog, Monitors CRUD + Run + Deliveries, Websets CRUD + Rows + Export + Pause/Resume/Cancel, Spec Import, Publish APIs, and Automations.
@@ -62,6 +62,10 @@ The collection is organized into nine request folders (60 requests total), each 
 | `webset_id` | `ws01example` | Webset job ID for Folder 8 and MCP webset tools |
 | `webhook_url` | `https://hooks.example.com/apiclay-monitor` | Public `https://` webhook URL for monitor alerts |
 | `webhook_secret` | `REPLACE_WITH_WEBHOOK_SECRET` | Webhook HMAC signing secret (marked `secret`) |
+
+`client_app_id`, `monitor_id` and `webset_id` are collection variables, not environment variables: the "create" requests fill them in, and the later requests then use what you created. If you add them to an environment, the environment value wins.
+
+> **Before you press "Run collection":** a full run makes paid calls with your credits (API calls, web page extraction, monitor runs, Websets). It also creates a Client App, API listings, an automation, monitors and Websets in your account, and deletes the monitors and Websets again. Run a single request or a single folder unless you want all of that.
 
 ### Run via Newman CLI
 

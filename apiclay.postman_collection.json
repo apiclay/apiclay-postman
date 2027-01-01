@@ -3918,7 +3918,7 @@
                 }
               ]
             },
-            "description": "Returns your live ApiClay credit balance, 30-day net spend and call totals, daily breakdown, and per-vendor usage (optional days 1-7 and start_date YYYY-MM-DD; free)."
+            "description": "Returns your live ApiClay credit balance, plus net spend and call totals, daily breakdown, and per-vendor usage for up to 7 days (optional days 1-7 and start_date YYYY-MM-DD; free)."
           },
           "response": [
             {
@@ -3962,7 +3962,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"balance\": 25.4,\n  \"timezone\": \"UTC\",\n  \"totals\": {\n    \"net_spent_30d\": 4.6,\n    \"calls_30d\": 820\n  },\n  \"days\": [],\n  \"vendors\": []\n}"
+              "body": "{\n  \"balance\": 25.4,\n  \"timezone\": \"UTC\",\n  \"totals\": {\n    \"net_spent\": 4.6,\n    \"calls\": 820\n  },\n  \"days\": [],\n  \"vendors\": []\n}"
             }
           ]
         },
